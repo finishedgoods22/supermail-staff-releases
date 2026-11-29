@@ -1,0 +1,11 @@
+format=postal-linux-feed-1
+version=0.3.869
+commit=845cc25d797e382b21747ab131f60a6c8abec608
+arch=aarch64
+package=postal-staff-0.3.869-1-aarch64.pkg.tar.zst
+url=https://github.com/finishedgoods22/supermail-staff-releases/releases/download/linux-v0.3.869/postal-staff-0.3.869-1-aarch64.pkg.tar.zst
+size=87665179
+sha256=fb81fe390dafcfe281b2236b1b39eab5511bed344b04b14208cf551c6de9de55
+issued=1795987007
+expires=1798579007
+signature=CLHEJjY5GEazZ8WSnypOL7ZBtCi3hQuMLFkkQob+GRmRAQZDDEicpwKwk/xUyTWdfMBHn/E8rY+rzjbKY4p/AQ==
