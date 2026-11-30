@@ -6,6 +6,6 @@ package=postal-staff-0.3.879-1-aarch64.pkg.tar.zst
 url=https://github.com/finishedgoods22/supermail-staff-releases/releases/download/linux-v0.3.879/postal-staff-0.3.879-1-aarch64.pkg.tar.zst
 size=89646709
 sha256=2b4987c0c50f7b45808544679fcb84db074ac2548b7c57658f6abd3353258610
-issued=1796019872
-expires=1798611872
-signature=qJZWMH7mjwk4ZuY4YxhgdJf7X7mt1dwDgXoM8WCbB5mKNANGTPHetKHIb8BZyqmO0cAgmWFNzE/DAgVYovqbCw==
+issued=1796021076
+expires=1798613076
+signature=x2taV6qkrIxCh9EcrPmy+GmK9uVoalbsaa40fejmvH+BFO/caLdeL6CEnEOo4g8r1rnE7dP2qqgCRbd0Nxr4BQ==
