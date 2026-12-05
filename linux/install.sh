@@ -6,7 +6,7 @@
 # the package the feed names, then hands both to one root step that copies them into a fresh folder only root can
 # write, checks those copies again (signature, freshness, version, SHA-256, dependencies) and only then runs pacman.
 # So nothing in your own folders can be swapped in while sudo waits for your password. After that the package's
-# hourly timer keeps Postal up to date. scripts/linux_release.py publishes this file with the key filled in.
+# 15-minute timer keeps Postal up to date. scripts/linux_release.py publishes this file with the key filled in.
 set -euo pipefail
 FEED=https://raw.githubusercontent.com/finishedgoods22/supermail-staff-releases/main/linux/feed.txt
 KEY_PEM='-----BEGIN PUBLIC KEY-----
@@ -90,17 +90,17 @@ if [[ -n $missing ]]; then
   missing=$(pacman -T $deps || true)
   [[ -z $missing ]] || die "these are still too old or missing after the upgrade: $(echo $missing)."
 fi
-# The updater's own lock (the same flock postal-update takes), so this install and the hourly update never run side by
+# The updater's own lock (the same flock postal-update takes), so this install and the 15-minute update never run side by
 # side and undo each other; then the installed version read once more, right before pacman.
 install -d -m 0755 "$state"
 exec 9>"$state/lock"
-flock -w "${POSTAL_LOCK_WAIT:-300}" 9 || die "Postal's hourly update has been running for minutes; paste the line again shortly."
+flock -w "${POSTAL_LOCK_WAIT:-300}" 9 || die "Postal's automatic update has been running for minutes; paste the line again shortly."
 check_newer
 pacman -U --noconfirm "$stage/$package" || die "pacman couldn't install it (its message is above)."
 # Kept where postal-update keeps packages, so after the first update `sudo postal-update rollback` can come back to it.
 install -d -m 0700 "$cache"
 install -m 0644 "$stage/$package" "$cache/$package"
-echo "Done. Open Postal from the app launcher, or run postal. It checks for updates every hour by itself."
+echo "Done. Open Postal from the app launcher, or run postal. It checks for updates every 15 minutes by itself."
 ROOT
 )
 
@@ -127,4 +127,4 @@ check_package "$work/$package"
 echo "Installing Postal $version (sudo may ask for your password)..."
 # KEY_PEM and the checks go to root inside the script text, never read back from your folders.
 sudo bash -c "KEY_PEM='$KEY_PEM'"$'\n'"$CHECKS"$'\n'"$ROOT_STEP" postal-install "$work" "$package"
-# signature=qI7X9KD5elRmBv4S8FZW3TtAqEUzWoMcnSXuFFBufGw+5I5+NkYRyGO7YplI95VjwLzdVLUtTqwPngeBNDLwDA==
+# signature=dwNxYx4y6QzelrLc2TKAoSiQucIb7pFGOL4gZIc55+wFYLB7R6wdYCCLLBlhchOHRM4B6h9zJDy+RTt1JGwBBg==
